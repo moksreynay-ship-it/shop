@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nai Online Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  background:#0b1220;
+  color:#fff;
+}
+
+/* HEADER */
+header{
+  background:#111a2e;
+  padding:15px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  padding:30px;
+}
+
+.card{
+  background:#111a2e;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  border-radius:#fff;
+}
+
+.card h3{
+  margin:10px 0;
+}
+
+.card button{
+  margin-top:10px;
+  padding:10px;
+  border:none;
+  background:#4da6ff;
+  cursor:pointer;
+  border-radius:8px;
+}
+
+/* CART */
+.cart{
+  padding:20px;
+  background:#0f1a33;
+}
+
+.cart ul{
+  margin-top:10px;
+}
+
+.cart li{
+  margin:5px 0;
+}
+
+/* FORM SECTION */
+.form{
+  display:flex;
+  justify-content:center;
+  padding:60px 20px;
+}
+
+/* FORM BOX */
+.form-box{
+  width:100%;
+  max-width:450px;
+  padding:30px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+  animation:fadeUp 0.8s ease;
+  position:relative;
+}
+
+/* GLOW */
+.form-box::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:20px;
+  background:linear-gradient(45deg,#4da6ff,#00ffff,#4da6ff);
+  z-index:-1;
+  filter:blur(10px);
+  opacity:0.7;
+}
+
+/* INPUT */
+.form-box input,
+.form-box textarea{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:none;
+  border-radius:10px;
+  background:#0b1220;
+  color:#fff;
+  outline:none;
+  transition:0.3s;
+}
+
+.form-box input:focus,
+.form-box textarea:focus{
+  box-shadow:0 0 10px #4da6ff;
+}
+
+/* BUTTON */
+.form-box button{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:none;
+  border-radius:30px;
+  background:#4da6ff;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.form-box button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 20px #4da6ff;
+}
+/* ANIMATION */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#050a1a;
+}
+</style>
+</head>
+
+<body>
+
+<header>🛍️ Nai Online Shop</header>
+
+<!-- PRODUCTS -->
+<section class="products">
+
+  <div class="card">
+    <img src="/henley shirt.jpg">
+    <h3> henley shirts  </h3>
+    <p>$20</p>
+    <button onclick="addToCart('henley shirts ',20)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="/adidas Originals Retro Remix Cardigan.jpg">
+    <h3>adidas Originals Retro Remix Cardigan</h3>
+    <p>$20</p>
+    <button onclick="addToCart('adidas Originals Retro Remix Cardigan',20)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="/adidas Originals Beckenbauer Track Jacket.jpg">
+    <h3>adidas Originals Beckenbauer Track Jacket</h3>
+    <p>$30</p>
+    <button onclick="addToCart('adidas Originals Beckenbauer Track Jacket',30)">Add to Cart</button>
+  </div>
+  <div class="card">
+    <img src="/Denim Hoodie.jpg ">
+    <h3>Denim Hoodie</h3>
+    <p>$20</p>
+    <button onclick="addToCart('Denim Hoodie',20)">Add to Cart</button>
+  </div>
+<div class="card">
+    <img src="/Webby Fencing Jacket.jpg">
+    <h3>Webby Fencing Jacket</h3>
+    <p>$20</p>
+    <button onclick="addToCart('Webby Fencing Jacket',20)">Add to Cart</button>
+  </div>
+
+
+  <div class="card">
+    <img src="/Carhartt J97 Detroit Jacket.jpg">
+    <h3>Carhartt J97 Detroit Jacket</h3>
+    <p>$30</p>
+    <button onclick="addToCart('Carhartt J97 Detroit Jacket',30)">Add to Cart</button>
+  </div> 
+  <div class="card">
+    <img src="/Dickies Eisenhower Denim.jpg ">
+    <h3>Dickies Eisenhower Denim</h3>
+    <p>$20</p>
+    <button onclick="addToCart('Dickies Eisenhower Denim',20)">Add to Cart</button>
+  </div>
+<div class="card">
+    <img src="/White leather jacket.jpg ">
+    <h3>White leather jacket</h3>
+    <p>$20</p>
+    <button onclick="addToCart('White leather jacket',20)">Add to Cart</button>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="cart">
+  <h2>🛒 Cart</h2>
+  <ul id="cartList"></ul>
+  <p id="total">Total: $0</p>
+  
+</section>
+
+<!-- ORDER FORM -->
+<section class="form">
+  <div class="form-box">
+    <h2>📦 Order Form</h2>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <textarea id="address" placeholder="Address"></textarea>
+
+    <button onclick="order()">Order Now</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 My Shop
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price){
+  cart.push({name, price});
+  displayCart();
+}
+
+function displayCart(){
+  let list = document.getElementById("cartList");
+  let total = 0;
+
+  list.innerHTML = "";
+
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.innerText = item.name + " - $" + item.price;
+    list.appendChild(li);
+    total += item.price;
+  });
+
+  document.getElementById("total").innerText = "Total: $" + total;
+}
+
+function order(){
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if(name === "" || phone === ""){
+    alert("Please fill your info!");
+    return;
+  }
+
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+
+  alert("Order Successful! 🎉\nThank you " + name);
+
+  cart = [];
+  displayCart();
+
+  document.getElementById("name").value="";
+  document.getElementById("phone").value="";
+  document.getElementById("address").value="";
+}
+</script>
+
+</body>
+</html>
